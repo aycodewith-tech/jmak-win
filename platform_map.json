@@ -1,0 +1,589 @@
+{
+  "generated": "2026-12-22 10:26:40",
+  "brand": "JMAK - Windows Agent",
+  "mac_source": "/Users/aacellular/Downloads/Jmak",
+  "platform": [
+    {
+      "area": "shell",
+      "macos": "/bin/zsh -lc",
+      "windows": "Windows PowerShell (-EncodedCommand, UTF-8)"
+    },
+    {
+      "area": "screen capture",
+      "macos": "screencapture -x -t png",
+      "windows": "PIL.ImageGrab(all_screens=True) -> System.Drawing CopyFromScreen"
+    },
+    {
+      "area": "OCR",
+      "macos": "Apple Vision VNRecognizeTextRequest (pyobjc)",
+      "windows": "Windows.Media.Ocr (OcrEngine, WinRT)"
+    },
+    {
+      "area": "UI tree",
+      "macos": "AXUIElement API (pyobjc) / System Events",
+      "windows": "UI Automation (uiautomation pkg -> PowerShell UIAutomationClient)"
+    },
+    {
+      "area": "mouse",
+      "macos": "cliclick c:/rc:/dc:/dd:/du:/m: (brew)",
+      "windows": "user32.SetCursorPos + user32.mouse_event"
+    },
+    {
+      "area": "keyboard",
+      "macos": "osascript keystroke / cliclick kp:",
+      "windows": "user32.keybd_event + VkKeyScanW (WIN_KEYCODES)"
+    },
+    {
+      "area": "clipboard",
+      "macos": "pbcopy / pbpaste",
+      "windows": "Win32 OpenClipboard / SetClipboardData / GetClipboardData"
+    },
+    {
+      "area": "screen size",
+      "macos": "osascript + NSScreen",
+      "windows": "user32.GetSystemMetrics(SM_XVIRTUALSCREEN..)"
+    },
+    {
+      "area": "apps",
+      "macos": "open -a / osascript quit / /Applications scan",
+      "windows": "os.startfile, Start-Menu .lnk scan, registry Uninstall keys, taskkill, CloseMainWindow"
+    },
+    {
+      "area": "installer",
+      "macos": "hdiutil attach + .pkg installer",
+      "windows": "Add-AppxPackage (.msix/.appx) / os.startfile (.msi/.exe)"
+    },
+    {
+      "area": "app data",
+      "macos": "~/Library/Application Support",
+      "windows": "%LOCALAPPDATA% / %APPDATA% / %PROGRAMDATA%"
+    },
+    {
+      "area": "notifications",
+      "macos": "osascript display notification",
+      "windows": "System.Windows.Forms.NotifyIcon balloon tip"
+    },
+    {
+      "area": "speech (TTS)",
+      "macos": "say",
+      "windows": "SAPI System.Speech.Synthesis.SpeechSynthesizer"
+    },
+    {
+      "area": "volume",
+      "macos": "osascript set volume output volume",
+      "windows": "Core Audio COM (_PS_AUDIO_SCRIPT) + VK_VOLUME keys"
+    },
+    {
+      "area": "brightness",
+      "macos": "brightness CLI",
+      "windows": "WMI WmiMonitorBrightness / WmiMonitorBrightnessMethods"
+    },
+    {
+      "area": "wifi",
+      "macos": "networksetup -getairportnetwork / -setairportpower en0",
+      "windows": "netsh wlan show interfaces / WinRT Windows.Devices.Radios"
+    },
+    {
+      "area": "power / battery",
+      "macos": "pmset -g batt + osascript shutdown",
+      "windows": "kernel32.GetSystemPowerStatus + shutdown.exe"
+    },
+    {
+      "area": "lock",
+      "macos": "osascript CGSession -suspend",
+      "windows": "user32.LockWorkStation"
+    },
+    {
+      "area": "device info",
+      "macos": "sw_vers / sysctl / system_profiler",
+      "windows": "winreg (CurrentVersion, BIOS) + platform + GlobalMemoryStatusEx"
+    },
+    {
+      "area": "package mgr",
+      "macos": "brew",
+      "windows": "winget"
+    },
+    {
+      "area": "pkg manager probe",
+      "macos": "shutil.which('brew')",
+      "windows": "shutil.which('winget')"
+    },
+    {
+      "area": "global hotkey",
+      "macos": "Quartz CGEventTapCreate (CGEventTap) + pynput",
+      "windows": "Win32 WH_KEYBOARD_LL hook via pynput + Windows VK tables"
+    },
+    {
+      "area": "key codes",
+      "macos": "macOS ANSI virtual key codes (_MAC_VK)",
+      "windows": "Windows virtual-key codes (_WIN_VK / _WIN_MOD_VK)"
+    },
+    {
+      "area": "dictation (STT)",
+      "macos": "Apple Speech: AVAudioEngine + SFSpeechRecognizer",
+      "windows": "Windows Speech Recognition: System.Speech SpeechRecognitionEngine + DictationGrammar"
+    },
+    {
+      "area": "speech permission",
+      "macos": "macOS TCC prompts (_request_speech_auth)",
+      "windows": "no permission exists on Windows (_warm_permissions is a no-op)"
+    },
+    {
+      "area": "native window",
+      "macos": "pywebview gui='cocoa' (WKWebView) + AppKit",
+      "windows": "pywebview (WebView2 / Edge Chromium via pythonnet)"
+    },
+    {
+      "area": "push to window",
+      "macos": "PyObjCTools.AppHelper.callAfter (Cocoa main thread)",
+      "windows": "pywebview evaluate_js (WinForms message pump)"
+    },
+    {
+      "area": "open in browser",
+      "macos": "/usr/bin/open <url>",
+      "windows": "os.startfile(url) (ShellExecute)"
+    },
+    {
+      "area": "launcher",
+      "macos": "JMAK.command (#!/bin/zsh)",
+      "windows": "JMAK.bat (cmd) / run.bat"
+    },
+    {
+      "area": "logs",
+      "macos": "~/Library/Logs/JMAK/jmak.log",
+      "windows": "%LOCALAPPDATA%\\JMAK\\logs\\jmak.log"
+    },
+    {
+      "area": "frozen build",
+      "macos": "JMAK.spec -> dist/JMAK.app (BUNDLE + Info.plist + TCC strings)",
+      "windows": "JMAK.spec -> dist/JMAK/JMAK.exe (COLLECT, console=False)"
+    },
+    {
+      "area": "data dir",
+      "macos": "~/.jmak",
+      "windows": "%USERPROFILE%\\.jmak (os.path.expanduser, unchanged)"
+    },
+    {
+      "area": "MT5 terminal",
+      "macos": "/Applications/MetaTrader 5.app + Wine bottle",
+      "windows": "native terminal64.exe (Program Files / %APPDATA%\\MetaQuotes)"
+    },
+    {
+      "area": "MT5 MCP server",
+      "macos": "wine python -m pip install metatrader-mcp-server + .sh wrapper",
+      "windows": "python -m pip install metatrader-mcp-server + direct exe/args registration"
+    },
+    {
+      "area": "MT5 python pkg",
+      "macos": "unusable (win_amd64 wheels only)",
+      "windows": "MetaTrader5 package works natively"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "shell",
+      "macos": "zsh -lc",
+      "windows": "PowerShell EncodedCommand"
+    },
+    {
+      "tool": "device_info",
+      "macos": "sw_vers/sysctl/pmset/networksetup",
+      "windows": "winreg + Win32 + platform"
+    },
+    {
+      "tool": "battery_status",
+      "macos": "pmset -g batt",
+      "windows": "kernel32.GetSystemPowerStatus"
+    },
+    {
+      "tool": "wifi_status",
+      "macos": "networksetup + ipconfig",
+      "windows": "netsh wlan show interfaces"
+    },
+    {
+      "tool": "screen_size",
+      "macos": "osascript/NSScreen",
+      "windows": "user32.GetSystemMetrics"
+    },
+    {
+      "tool": "screenshot",
+      "macos": "screencapture -x",
+      "windows": "PIL.ImageGrab -> System.Drawing CopyFromScreen"
+    },
+    {
+      "tool": "see_screen",
+      "macos": "unchanged: device.screenshot_bytes + vision model",
+      "windows": "unchanged: Win screenshot + vision model"
+    },
+    {
+      "tool": "view_image",
+      "macos": "unchanged: file + vision model",
+      "windows": "unchanged: file + vision model"
+    },
+    {
+      "tool": "ui_dump",
+      "macos": "AXUIElement tree",
+      "windows": "UI Automation tree"
+    },
+    {
+      "tool": "read_screen",
+      "macos": "Vision OCR + AX text",
+      "windows": "Windows.Media.Ocr + UIA text"
+    },
+    {
+      "tool": "find_element",
+      "macos": "AX tree match",
+      "windows": "UI Automation match"
+    },
+    {
+      "tool": "wait_for_element",
+      "macos": "AX polling",
+      "windows": "UI Automation polling"
+    },
+    {
+      "tool": "click_text",
+      "macos": "AX + cliclick",
+      "windows": "UI Automation + user32 click"
+    },
+    {
+      "tool": "click_element",
+      "macos": "AX + cliclick",
+      "windows": "UI Automation + user32 click"
+    },
+    {
+      "tool": "tap",
+      "macos": "cliclick c:",
+      "windows": "SetCursorPos + mouse_event"
+    },
+    {
+      "tool": "swipe",
+      "macos": "cliclick dd/du/dm",
+      "windows": "SetCursorPos drag + mouse_event"
+    },
+    {
+      "tool": "scroll",
+      "macos": "cliclick wheel",
+      "windows": "mouse_event MOUSEEVENTF_WHEEL/HWHEEL"
+    },
+    {
+      "tool": "long_press",
+      "macos": "cliclick hold (swipe 1000ms)",
+      "windows": "SetCursorPos hold (swipe 1000ms)"
+    },
+    {
+      "tool": "type_text",
+      "macos": "pbcopy + cmd+v",
+      "windows": "SetClipboardData + ctrl+v"
+    },
+    {
+      "tool": "press_key",
+      "macos": "osascript keystroke / cliclick kp:",
+      "windows": "keybd_event + WIN_KEYCODES"
+    },
+    {
+      "tool": "home",
+      "macos": "Finder activate",
+      "windows": "os.startfile(home) = File Explorer"
+    },
+    {
+      "tool": "back",
+      "macos": "press escape",
+      "windows": "press_key escape (Win32 keybd_event)"
+    },
+    {
+      "tool": "recents",
+      "macos": "press win+tab",
+      "windows": "press_key win+tab (Win32 keybd_event)"
+    },
+    {
+      "tool": "wake_screen",
+      "macos": "caffeinate/osascript",
+      "windows": "mouse_event relative move"
+    },
+    {
+      "tool": "lock_screen",
+      "macos": "osascript CGSession",
+      "windows": "user32.LockWorkStation"
+    },
+    {
+      "tool": "unlock_screen",
+      "macos": "honest no-op (macOS cannot script it)",
+      "windows": "honest no-op (Windows cannot script it)"
+    },
+    {
+      "tool": "launch_app",
+      "macos": "open -a",
+      "windows": "Start-Menu .lnk / os.startfile / alias table"
+    },
+    {
+      "tool": "list_apps",
+      "macos": "/Applications + osascript",
+      "windows": "Start Menu .lnk + winreg Uninstall keys"
+    },
+    {
+      "tool": "force_stop",
+      "macos": "osascript quit / pkill",
+      "windows": "taskkill / CloseMainWindow / kill"
+    },
+    {
+      "tool": "install_app",
+      "macos": "hdiutil + .pkg",
+      "windows": "Add-AppxPackage / startfile .msi/.exe"
+    },
+    {
+      "tool": "uninstall_app",
+      "macos": "osascript + rm -rf",
+      "windows": "winreg UninstallString -> cmd /c"
+    },
+    {
+      "tool": "clear_app_data",
+      "macos": "~/Library",
+      "windows": "shutil.rmtree %LOCALAPPDATA%/%APPDATA%/%PROGRAMDATA%"
+    },
+    {
+      "tool": "send_sms",
+      "macos": "sms: via open",
+      "windows": "sms: via os.startfile (Phone Link)"
+    },
+    {
+      "tool": "send_whatsapp",
+      "macos": "whatsapp:// via open",
+      "windows": "https://wa.me via os.startfile"
+    },
+    {
+      "tool": "send_email",
+      "macos": "mailto: via open",
+      "windows": "mailto: via os.startfile"
+    },
+    {
+      "tool": "call_number",
+      "macos": "tel: via open",
+      "windows": "tel: via os.startfile"
+    },
+    {
+      "tool": "share_text",
+      "macos": "pbcopy",
+      "windows": "win_clipboard_set"
+    },
+    {
+      "tool": "brightness_get",
+      "macos": "brightness CLI",
+      "windows": "WMI WmiMonitorBrightness"
+    },
+    {
+      "tool": "brightness_set",
+      "macos": "brightness CLI",
+      "windows": "WMI WmiMonitorBrightnessMethods"
+    },
+    {
+      "tool": "volume_set",
+      "macos": "osascript set volume",
+      "windows": "Core Audio COM _PS_AUDIO_SCRIPT"
+    },
+    {
+      "tool": "wifi_toggle",
+      "macos": "networksetup -setairportpower",
+      "windows": "WinRT Windows.Devices.Radios"
+    },
+    {
+      "tool": "airplane_toggle",
+      "macos": "networksetup -setairportpower",
+      "windows": "WinRT Windows.Devices.Radios"
+    },
+    {
+      "tool": "reboot",
+      "macos": "osascript shutdown/restart",
+      "windows": "shutdown.exe via power_action"
+    },
+    {
+      "tool": "clipboard_get",
+      "macos": "pbpaste",
+      "windows": "win_clipboard_get"
+    },
+    {
+      "tool": "clipboard_set",
+      "macos": "pbcopy",
+      "windows": "win_clipboard_set"
+    },
+    {
+      "tool": "notify",
+      "macos": "osascript display notification",
+      "windows": "NotifyIcon balloon tip"
+    },
+    {
+      "tool": "toast",
+      "macos": "osascript display notification",
+      "windows": "NotifyIcon balloon tip"
+    },
+    {
+      "tool": "tts_speak",
+      "macos": "say",
+      "windows": "SAPI SpeechSynthesizer"
+    },
+    {
+      "tool": "vibrate",
+      "macos": "honest no-op (no hardware)",
+      "windows": "honest no-op (no hardware)"
+    },
+    {
+      "tool": "read_file",
+      "macos": "Python os",
+      "windows": "Python os (unchanged)"
+    },
+    {
+      "tool": "write_file",
+      "macos": "Python os",
+      "windows": "Python os (unchanged)"
+    },
+    {
+      "tool": "list_dir",
+      "macos": "Python os",
+      "windows": "Python os (unchanged)"
+    },
+    {
+      "tool": "search_files",
+      "macos": "Python glob",
+      "windows": "Python glob (unchanged)"
+    },
+    {
+      "tool": "web_search",
+      "macos": "requests",
+      "windows": "requests (unchanged)"
+    },
+    {
+      "tool": "web_fetch",
+      "macos": "requests + html parse",
+      "windows": "requests + html parse (unchanged)"
+    },
+    {
+      "tool": "http_request",
+      "macos": "requests",
+      "windows": "requests (unchanged)"
+    },
+    {
+      "tool": "open_url",
+      "macos": "/usr/bin/open",
+      "windows": "os.startfile(url)"
+    },
+    {
+      "tool": "schedule_add",
+      "macos": "in-process ScheduleStore",
+      "windows": "in-process ScheduleStore (unchanged)"
+    },
+    {
+      "tool": "schedule_list",
+      "macos": "in-process ScheduleStore",
+      "windows": "in-process ScheduleStore (unchanged)"
+    },
+    {
+      "tool": "schedule_remove",
+      "macos": "in-process ScheduleStore",
+      "windows": "in-process ScheduleStore (unchanged)"
+    },
+    {
+      "tool": "write_plugin",
+      "macos": "in-process PluginManager",
+      "windows": "in-process PluginManager (unchanged)"
+    },
+    {
+      "tool": "reload_plugins",
+      "macos": "in-process PluginManager",
+      "windows": "in-process PluginManager (unchanged)"
+    },
+    {
+      "tool": "wait",
+      "macos": "time.sleep",
+      "windows": "time.sleep (unchanged)"
+    },
+    {
+      "tool": "ask_user",
+      "macos": "ConfirmationBroker",
+      "windows": "ConfirmationBroker (unchanged)"
+    },
+    {
+      "tool": "task_complete",
+      "macos": "agent loop",
+      "windows": "agent loop (unchanged)"
+    },
+    {
+      "tool": "list_attachments",
+      "macos": "AttachmentStore",
+      "windows": "AttachmentStore (unchanged)"
+    },
+    {
+      "tool": "read_attachment",
+      "macos": "AttachmentStore",
+      "windows": "AttachmentStore (unchanged)"
+    },
+    {
+      "tool": "view_attachment",
+      "macos": "AttachmentStore + vision model",
+      "windows": "AttachmentStore + vision model (unchanged)"
+    },
+    {
+      "tool": "spawn_subagent",
+      "macos": "in-process subagent",
+      "windows": "in-process subagent (unchanged)"
+    },
+    {
+      "tool": "spawn_subagent_batch",
+      "macos": "in-process subagents",
+      "windows": "in-process subagents (unchanged)"
+    },
+    {
+      "tool": "create_chart",
+      "macos": "inline UI (Chart.js)",
+      "windows": "inline UI (unchanged)"
+    },
+    {
+      "tool": "create_diagram",
+      "macos": "inline UI (mermaid)",
+      "windows": "inline UI (unchanged)"
+    },
+    {
+      "tool": "create_html_view",
+      "macos": "inline UI",
+      "windows": "inline UI (unchanged)"
+    },
+    {
+      "tool": "open_app_connector",
+      "macos": "built-in connectors",
+      "windows": "built-in connectors (unchanged)"
+    },
+    {
+      "tool": "list_app_connectors",
+      "macos": "built-in connectors",
+      "windows": "built-in connectors (unchanged)"
+    },
+    {
+      "tool": "recall_similar_tasks",
+      "macos": "LearningStore",
+      "windows": "LearningStore (unchanged)"
+    },
+    {
+      "tool": "plan_task",
+      "macos": "TaskPlan",
+      "windows": "TaskPlan (unchanged)"
+    },
+    {
+      "tool": "update_step",
+      "macos": "TaskPlan",
+      "windows": "TaskPlan (unchanged)"
+    },
+    {
+      "tool": "get_plan",
+      "macos": "TaskPlan",
+      "windows": "TaskPlan (unchanged)"
+    },
+    {
+      "tool": "journal_note",
+      "macos": "strategy.py journal",
+      "windows": "strategy.py journal (unchanged)"
+    },
+    {
+      "tool": "journal_read",
+      "macos": "strategy.py journal",
+      "windows": "strategy.py journal (unchanged)"
+    }
+  ]
+}
